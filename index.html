@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Road To Spa ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#0b0b0b;
+color:white;
+font-family:Arial,sans-serif;
+overflow-x:hidden;
+}
+
+.hidden{
+display:none;
+}
+
+/* LOGIN */
+
+#login{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+#login h1{
+font-size:3rem;
+color:#e10600;
+margin-bottom:20px;
+}
+
+input{
+padding:15px;
+width:250px;
+border:none;
+border-radius:10px;
+margin-top:15px;
+}
+
+button{
+padding:12px 25px;
+margin-top:15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:#e10600;
+color:white;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* LOADER */
+
+#loader{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.loader-bar{
+width:300px;
+height:20px;
+background:#222;
+border-radius:50px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.loader-fill{
+height:100%;
+width:0%;
+background:#e10600;
+transition:0.2s;
+}
+
+/* MAIN */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:4rem;
+color:#e10600;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:700px;
+line-height:1.8;
+}
+
+.section{
+max-width:900px;
+margin:auto;
+padding:40px 20px;
+}
+
+.card{
+background:#161616;
+padding:25px;
+border-radius:20px;
+margin-bottom:30px;
+box-shadow:0 0 20px rgba(255,0,0,0.15);
+}
+
+.card h2{
+color:#e10600;
+margin-bottom:15px;
+}
+
+.card img{
+width:100%;
+border-radius:15px;
+margin-top:15px;
+margin-bottom:15px;
+}
+
+.note{
+background:#1e1e1e;
+border-left:5px solid #e10600;
+}
+
+.secret{
+display:none;
+margin-top:15px;
+padding:15px;
+background:#222;
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="login">
+
+<h1>🏁 FERRARI RACING SYSTEM</h1>
+
+<p>Acceso restringido</p>
+
+<input
+type="password"
+id="password"
+placeholder="Ingrese contraseña">
+
+<button onclick="checkPassword()">
+ACCEDER
+</button>
+
+<p id="error"></p>
+
+</div>
+
+<!-- LOADER -->
+
+<div id="loader" class="hidden">
+
+<h1>Conectando telemetría...</h1>
+
+<h2 id="percent">
+0%
+</h2>
+
+<div class="loader-bar">
+<div class="loader-fill" id="fill"></div>
+</div>
+
+</div>
+
+<!-- WEB -->
+
+<div id="main" class="hidden">
+
+<section class="hero">
+
+<h1>🏁 THE ROAD TO SPA</h1>
+
+<h2>Season 2025 - ∞</h2>
+
+<br>
+
+<p>
+Driver detected:
+<strong>Bruno ❤️</strong>
+</p>
+
+<br>
+
+<p>
+Todo comenzó con una respuesta a una historia.
+Y terminó convirtiéndose en la mejor temporada de mi vida.
+</p>
+
+<br>
+
+<button onclick="playMusic()">
+🎵 Reproducir nuestra canción
+</button>
+
+<audio id="music">
+
+<source src="milvidas.mp3" type="audio/mpeg">
+
+</audio>
+
+</section>
+
+<section class="section">
+
+<div class="card note">
+
+<h2>⚠️ Nota de la desarrolladora</h2>
+
+<p>
+Sé que algunas fotos no corresponden exactamente al momento relatado.
+</p>
+
+<br>
+
+<p>
+Lo di todo buscando las correctas.
+</p>
+
+<br>
+
+<p>
+Después de revisar aproximadamente 7.382 fotos,
+14 carpetas,
+3 chats
+y perder la cordura en el proceso...
+</p>
+
+<br>
+
+<p>
+Estas fueron las mejores candidatas.
+</p>
+
+<br>
+
+<p>
+Atentamente:
+<strong>Antonia ❤️</strong>
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🏎️ Lights Out And Away We Go</h2>
+
+<p>20/07/2025</p>
+
+<img src="foto1.jpg">
+
+<p>
+Todo empezó cuando me seguiste.
+Yo te seguí de vuelta por curiosidad.
+Respondiste una historia.
+Te seguí la conversación.
+Y antes de pensarlo demasiado,
+me invitaste a salir.
+</p>
+
+<br>
+
+<button onclick="toggleSecret('secret1')">
+Ver recuerdo secreto
+</button>
+<div id="secret1" class="secret">
+
+<p>
+Ese día mi cabeza solo decía:
+</p>
+
+<br>
+
+<p>
+<strong>"Hablaaaaa."</strong>
+</p>
+
+<br>
+
+<p>
+Y menos mal no me callé y tú no te aburriste de escucharme. ❤️
+</p>
+
+</div>
+
+</div>
+
+<section class="section">
+
+<div class="card">
+
+<h2>❤️ First Lap</h2>
+
+<p>23/07/2025</p>
+
+<img src="foto2.jpg">
+
+<p>
+Viniste a buscarme.
+Fuimos a comer.
+Hablamos durante horas.
+Y cuando llegó el momento de despedirnos...
+te di un beso.
+</p>
+
+<br>
+
+<button onclick="toggleSecret('secret2')">
+Ver recuerdo secreto
+</button>
+
+<div id="secret2" class="secret">
+
+<p>
+Fue el beso con más nervios que me han dado.
+</p>
+
+<br>
+
+<p>
+Pero también fue el más tierno del mundo. ❤️
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🌧️ Curva Bajo Lluvia</h2>
+
+<img src="foto3.jpg">
+
+<p>
+No todas las vueltas fueron fáciles.
+Hubo momentos donde parecía que podíamos perdernos.
+</p>
+
+<br>
+
+<p>
+Pero elegimos hablar.
+Elegimos escucharnos.
+Elegimos seguir.
+</p>
+
+<br>
+
+<p>
+Y eso cambió todo.
+</p>
+
+<button onclick="toggleSecret('secret3')">
+Ver recuerdo secreto
+</button>
+
+<div id="secret3" class="secret">
+
+<p>
+Gracias por quedarte cuando era más fácil irse.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🛠️ Pit Stop</h2>
+
+<img src="foto4.jpg">
+
+<p>
+En algún momento dejaste de ser solamente alguien con quien hablaba.
+</p>
+
+<br>
+
+<p>
+Te convertiste en la primera persona a la que quiero contarle las cosas.
+</p>
+
+<br>
+
+<p>
+En quien me acompaña cuando estoy feliz.
+</p>
+
+<br>
+
+<p>
+Y especialmente cuando no lo estoy.
+</p>
+
+<button onclick="toggleSecret('secret4')">
+Ver recuerdo secreto
+</button>
+
+<div id="secret4" class="secret">
+
+<p>
+Gracias por ser mi lugar seguro. ❤️
+</p>
+
+</div>
+
+</div>
+
+<section class="section">
+
+<div class="card">
+
+<h2>❤️ Momentos que quedan en el corazón</h2>
+
+<h3>🎵 Nuestro primer concierto juntitos</h3>
+
+<img src="foto5.jpg">
+
+<p>
+No sé si alguna vez te conté esto completamente.
+</p>
+
+<br>
+
+<p>
+Ese día fue mucho más especial de lo que imaginas.
+</p>
+
+<br>
+
+<p>
+Había pasado muchísimo tiempo desde la última vez que me sentí tan feliz.
+</p>
+
+<br>
+
+<p>
+Tan feliz que terminé llorando.
+</p>
+
+<br>
+
+<p>
+No de tristeza.
+</p>
+
+<p>
+No de nostalgia.
+</p>
+
+<p>
+Sino porque por un momento todo se sintió bien.
+</p>
+
+<br>
+
+<p>
+Y me encantó compartir ese momento contigo. ❤️
+</p>
+
+<button onclick="toggleSecret('secret5')">
+Ver recuerdo secreto
+</button>
+
+<div id="secret5" class="secret">
+
+<p>
+Ese día lloré de felicidad.
+</p>
+
+<br>
+
+<p>
+Y me encantó que estuvieras ahí. ❤️
+</p>
+
+</div>
+
+<hr style="margin:30px 0;">
+
+<h3>🎢 Fantasilandia Grand Prix</h3>
+
+<img src="foto6.jpg">
+
+<p>
+Uno de los días más entretenidos que hemos vivido juntos.
+</p>
+
+<br>
+
+<p>
+Nos reímos.
+</p>
+
+<p>
+Corrimos.
+</p>
+
+<p>
+Gritamos.
+</p>
+
+<p>
+Y la pasamos increíble.
+</p>
+
+<button onclick="toggleSecret('secret6')">
+Ver recuerdo secreto
+</button>
+
+<div id="secret6" class="secret">
+
+<p>
+Fue tan entretenido todo ese día.
+</p>
+
+<br>
+
+<p>
+Me sentí tan normal porque pude comer gracias a ti como una persona "normal".
+</p>
+
+<br>
+
+<p>
+Gracias. ❤️
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>💕 Official Driver Pairing</h2>
+
+<h3>23/02/2026</h3>
+
+<p>
+No fue exactamente como lo imaginaba.
+</p>
+
+<br>
+
+<p>
+Pero sí fue contigo.
+</p>
+
+<br>
+
+<p>
+Y eso terminó siendo lo importante.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>📊 Telemetría de la Temporada</h2>
+
+<p>Estado emocional: Estable gracias a ti ❤️</p>
+
+<p>Lugar seguro: Detectado ✅</p>
+
+<p>Mejor compañero: Confirmado ✅</p>
+
+<p>Nivel de cariño: 9999+</p>
+
+<p>Errores críticos: 0</p>
+
+<p>Probabilidad de que te quiera: 100%</p>
+
+<p>Probabilidad de que te deje de querer: Error de cálculo</p>
+
+<p>Sonrisas provocadas: ∞</p>
+
+<p>Abrazos recibidos: ∞</p>
+
+</div>
+
+<div class="card">
+
+<h2>🏆 Championship Complete</h2>
+
+<p>
+Gracias por escucharme.
+</p>
+
+<br>
+
+<p>
+Gracias por cuidarme.
+</p>
+
+<br>
+
+<p>
+Gracias por ser mi compañero.
+</p>
+
+<br>
+
+<p>
+Gracias por hacerme sentir que no tengo que pasar las cosas sola.
+</p>
+
+<br>
+
+<p>
+Gracias por esta primera temporada juntos.
+</p>
+
+<br>
+
+<h3>
+Te amo, Bruno ❤️
+</h3>
+
+<br>
+
+<button onclick="showEnding()">
+Ver final
+</button>
+
+<div id="ending" class="secret">
+
+<h2>Loading Next Season...</h2>
+
+<br>
+
+<p>5%</p>
+<p>17%</p>
+<p>32%</p>
+<p>58%</p>
+<p>81%</p>
+<p>99%</p>
+
+<br>
+
+<h1>TO BE CONTINUED...</h1>
+
+<br>
+
+<p>
+Porque todavía nos quedan muchas vueltas por correr juntos. ❤️
+</p>
+
+<br><br>
+
+<p>
+Destino programado:
+</p>
+
+<br>
+
+<p>Más conciertos 🎵</p>
+
+<p>Más aventuras ✈️</p>
+
+<p>Más risas 😂</p>
+
+<p>Más abrazos 🤍</p>
+
+<p>Más recuerdos 📸</p>
+
+<p>Y muchas vueltas más junto a ti 🏎️❤️</p>
+
+<br><br>
+
+<p style="color:#999;">
+
+Version 1.0
+
+<br><br>
+
+Developed with love by:
+
+<br>
+
+Antonia ❤️
+
+<br><br>
+
+Driver:
+
+<br>
+
+Bruno ❤️
+
+<br><br>
+
+Bug fixes:
+Pendientes 😌
+
+<br><br>
+
+Updates:
+Para toda la vida ❤️
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function checkPassword(){
+
+let pass =
+document.getElementById("password").value;
+
+if(pass==="teamo"){
+
+document.getElementById("login").classList.add("hidden");
+
+document.getElementById("loader").classList.remove("hidden");
+
+let progress=0;
+
+let interval=setInterval(function(){
+
+progress+=5;
+
+document.getElementById("percent").innerText=
+progress+"%";
+
+document.getElementById("fill").style.width=
+progress+"%";
+
+if(progress>=100){
+
+clearInterval(interval);
+
+document.getElementById("loader").classList.add("hidden");
+
+document.getElementById("main").classList.remove("hidden");
+
+}
+
+},100);
+
+}else{
+
+document.getElementById("error").innerText=
+"Contraseña incorrecta ❤️";
+
+}
+
+}
+
+function toggleSecret(id){
+
+let box=
+document.getElementById(id);
+
+if(box.style.display==="block"){
+
+box.style.display="none";
+
+}else{
+
+box.style.display="block";
+
+}
+
+}
+
+function playMusic(){
+
+document.getElementById("music").play();
+
+}
+function showEnding(){
+
+document.getElementById("ending").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
